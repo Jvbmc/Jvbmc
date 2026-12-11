@@ -5,7 +5,7 @@
   .q { visibility: hidden; }
   .q:first-of-type { visibility: visible; }
   .frase { font-size: 21px; }
-  .destaque { fill: #ff7a45; font-weight: 700; }
+  .destaque { fill: #2ee59d; font-weight: 700; }
   @media (prefers-reduced-motion: no-preference) {
     .q, .q:first-of-type { visibility: hidden; animation: quadro 4.8s linear infinite; }
     .cursor { animation: piscar 1.1s steps(1) 9.78s infinite backwards; }
@@ -51,6 +51,6 @@
 
 <text class="frase" x="571.84" y="287.5" style="animation: digitar 1.08s steps(24) 7.32s backwards">I love things that move:</text>
 <text class="frase" x="571.84" y="321.5" style="animation: digitar 1.08s steps(24) 8.55s backwards"><tspan class="destaque">3D</tspan>, <tspan class="destaque">ASCII</tspan> and <tspan class="destaque">animation</tspan>.</text>
-  <rect class="cursor" x="878.2" y="304.5" width="11" height="22" fill="#ff7a45"/>
+  <rect class="cursor" x="878.2" y="304.5" width="11" height="22" fill="#2ee59d"/>
   </svg>
   

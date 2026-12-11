@@ -1,5 +1,5 @@
 <p align="right">
-  <img src="https://img.shields.io/badge/Portugu%C3%AAs-ff5a1f?style=for-the-badge" alt="Português (você está aqui)">
+  <img src="https://img.shields.io/badge/Portugu%C3%AAs-0f9d63?style=for-the-badge" alt="Português (você está aqui)">
   <a href="README.en.md"><img src="https://img.shields.io/badge/English-1238e6?style=for-the-badge" alt="Read in English"></a>
 </p>
 

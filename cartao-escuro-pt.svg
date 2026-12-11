@@ -5,7 +5,7 @@
   .q { visibility: hidden; }
   .q:first-of-type { visibility: visible; }
   .frase { font-size: 21px; }
-  .destaque { fill: #ff7a45; font-weight: 700; }
+  .destaque { fill: #2ee59d; font-weight: 700; }
   @media (prefers-reduced-motion: no-preference) {
     .q, .q:first-of-type { visibility: hidden; animation: quadro 4.8s linear infinite; }
     .cursor { animation: piscar 1.1s steps(1) 10.23s infinite backwards; }
@@ -51,6 +51,6 @@
 
 <text class="frase" x="571.84" y="287.5" style="animation: digitar 1.30s steps(29) 7.68s backwards">Gosto do que se mexe na tela:</text>
 <text class="frase" x="571.84" y="321.5" style="animation: digitar 0.94s steps(21) 9.13s backwards"><tspan class="destaque">3D</tspan>, <tspan class="destaque">ASCII</tspan> e <tspan class="destaque">animação</tspan>.</text>
-  <rect class="cursor" x="840.4" y="304.5" width="11" height="22" fill="#ff7a45"/>
+  <rect class="cursor" x="840.4" y="304.5" width="11" height="22" fill="#2ee59d"/>
   </svg>
   

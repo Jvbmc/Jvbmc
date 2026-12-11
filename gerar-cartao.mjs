@@ -126,8 +126,8 @@ const idiomas = {
 }
 
 const temas = {
-  escuro: { fundo: '#10191c', tinta: '#e6eef0', arte: '#7d97ff', chave: '#ff7a45' },
-  claro: { fundo: '#ffffff', tinta: '#10242b', arte: '#1238e6', chave: '#d6420c' },
+  escuro: { fundo: '#10191c', tinta: '#e6eef0', arte: '#7d97ff', chave: '#2ee59d' },
+  claro: { fundo: '#ffffff', tinta: '#10242b', arte: '#1238e6', chave: '#0b8a56' },
 }
 
 const escapar = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
