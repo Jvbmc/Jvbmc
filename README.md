@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="cartao-escuro.svg">
-  <img src="cartao-claro.svg" width="100%" alt="Furadeira desenhada em ASCII ao lado das informações: João Bento; base em HTML, CSS, React e TypeScript; estudando JavaScript, Flutter e Dart">
+  <img src="cartao-claro.svg" width="100%" alt="Iniciais JB em 3D feitas de caracteres ASCII, ao lado das informações: João Bento; base em HTML, CSS, React e TypeScript; estudando JavaScript, Flutter e Dart">
 </picture>
 
 # Oi, eu sou o João Bento
