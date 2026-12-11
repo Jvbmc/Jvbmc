@@ -5,10 +5,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="cartao-escuro-en.svg">
-  <img src="cartao-claro-en.svg" width="100%" alt="The initials JV in 3D made of ASCII characters, next to an intro: I build websites with HTML and CSS and I'm learning JavaScript and Flutter">
+  <img src="cartao-claro-en.svg" width="100%" alt="The initials JV in 3D made of ASCII characters, next to an intro: front-end developer working with HTML, CSS, React and TypeScript">
 </picture>
 
-I started with the web, building sites in HTML and CSS, and that's where I feel at home. Now I'm diving into **JavaScript** to bring what I design to life, and into **Flutter** to take it to phones.
+I'm a front-end developer. I build web interfaces with **HTML, CSS, React and TypeScript**, with care for accessibility, performance and detail. I'm currently deepening my **JavaScript** and bringing the same care to mobile with **Flutter**.
 
 What excites me most is interfaces that move: a 3D object you can spin with your mouse, text that turns into ASCII, a transition that shows where things came from.
 
@@ -34,6 +34,7 @@ An app to follow blood test results over time. It's the project where I brought 
 ## What I work with
 
 **Foundation:** HTML, CSS, React, TypeScript<br>
-**Learning:** JavaScript, Flutter, Dart<br>
+**Deepening:** JavaScript<br>
+**Mobile:** Flutter, Dart<br>
 **Also use:** Node.js, PostgreSQL, Supabase, Three.js, Git<br>
 **Every day:** AI (Claude Code) to plan, test and review code

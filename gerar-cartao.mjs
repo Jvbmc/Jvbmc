@@ -97,29 +97,29 @@ const quadros = Array.from({ length: QUADROS }, (_, q) => {
 const idiomas = {
   pt: {
     frases: [
-      'Oi! Eu sou o *João*.',
+      'Oi! Eu sou o *João*,',
+      '*desenvolvedor front-end*.',
       '',
-      'Faço sites com *HTML e CSS*',
-      'e agora estou aprendendo',
-      '*JavaScript* e *Flutter*.',
+      'Crio interfaces web com',
+      '*HTML*, *CSS*, *React* e *TypeScript*.',
       '',
-      'Gosto do que se mexe na tela:',
-      '*3D*, *ASCII* e *animação*.',
+      'Aprofundando *JavaScript* e',
+      'indo para o mobile com *Flutter*.',
     ],
-    descricao: 'Iniciais JV em 3D feitas de caracteres ASCII. Ao lado: Oi! Eu sou o João. Faço sites com HTML e CSS e agora estou aprendendo JavaScript e Flutter. Gosto do que se mexe na tela: 3D, ASCII e animação.',
+    descricao: 'Iniciais JV em 3D feitas de caracteres ASCII. Ao lado: Oi! Eu sou o João, desenvolvedor front-end. Crio interfaces web com HTML, CSS, React e TypeScript. Aprofundando JavaScript e indo para o mobile com Flutter.',
   },
   en: {
     frases: [
-      'Hi! I’m *João*.',
+      'Hi! I’m *João*,',
+      'a *front-end developer*.',
       '',
-      'I build websites with',
-      '*HTML and CSS*, and I’m now',
-      'learning *JavaScript* and *Flutter*.',
+      'I build web interfaces with',
+      '*HTML*, *CSS*, *React* and *TypeScript*.',
       '',
-      'I love things that move:',
-      '*3D*, *ASCII* and *animation*.',
+      'Deepening my *JavaScript* and',
+      'expanding to mobile with *Flutter*.',
     ],
-    descricao: 'The initials JV in 3D made of ASCII characters. Next to it: Hi! I’m João. I build websites with HTML and CSS, and I’m now learning JavaScript and Flutter. I love things that move: 3D, ASCII and animation.',
+    descricao: 'The initials JV in 3D made of ASCII characters. Next to it: Hi! I’m João, a front-end developer. I build web interfaces with HTML, CSS, React and TypeScript. Deepening my JavaScript and expanding to mobile with Flutter.',
   },
 }
 
@@ -133,7 +133,8 @@ const FONTE_ARTE = 8.4
 const FONTE_TEXTO = 21
 const LETRA = FONTE_TEXTO * 0.6
 const X_TEXTO = 40 + COLUNAS * FONTE_ARTE * 0.6 + 48
-const LARGURA = Math.round(X_TEXTO + 34 * LETRA + 40)
+const MAIS_LONGA = Math.max(...Object.values(idiomas).flatMap(i => i.frases.map(f => f.replace(/\*/g, '').length)))
+const LARGURA = Math.round(X_TEXTO + MAIS_LONGA * LETRA + 48)
 const ALTURA = Math.round(40 + LINHAS * FONTE_ARTE)
 const DURACAO = 4.8
 
