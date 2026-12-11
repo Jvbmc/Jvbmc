@@ -1,8 +1,15 @@
-# Oi, eu sou Jvbmc
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="cartao-escuro.svg">
+  <img src="cartao-claro.svg" width="100%" alt="Furadeira desenhada em ASCII ao lado das informações: João Bento; base em HTML, CSS, React e TypeScript; estudando JavaScript, Flutter e Dart">
+</picture>
 
-Faço aplicativos com **Flutter e Dart**. Você pode usar os três abaixo direto no navegador, sem instalar nada.
+# Oi, eu sou o João Bento
 
-### [Abrir meu site →](https://jvbmc.github.io/)
+Minha base é **web**: HTML, CSS, React e TypeScript. Agora estudo **JavaScript** a fundo e **Flutter** para apps. Gosto de interfaces com movimento, 3D e detalhe.
+
+### [Conheça meu site →](https://jvbmc.github.io/)
+
+Lá tem uma furadeira desenhada em ASCII, vetor e 3D ao mesmo tempo, ferramentas que rodam no navegador e meus apps funcionando dentro da página.
 
 ## Projetos
 
@@ -11,7 +18,10 @@ Faço aplicativos com **Flutter e Dart**. Você pode usar os três abaixo direto
 | <a href="https://jvbmc.github.io/exame-em-dia/"><img src="imagens/exame.png" width="200" alt="Exame em Dia: lista de indicadores de exames"></a> | <a href="https://jvbmc.github.io/gerenciador/"><img src="imagens/tarefas.png" width="200" alt="Gerenciador de Tarefas: lista com três tarefas"></a> | <a href="https://tela-login-flutter.web.app"><img src="imagens/login.png" width="200" alt="Tela de Login: botões de entrar e criar conta"></a> |
 | Evolução de exames laboratoriais, com app, API e banco | Adicionar, concluir e excluir tarefas, salvas no aparelho | Cadastro e login de usuários |
 | Flutter, Node.js, PostgreSQL | Flutter, SQLite | Flutter, Firebase |
-| **Feito com IA** | **Feito à mão** | **Feito à mão** |
 | [Usar o app](https://jvbmc.github.io/exame-em-dia/) | [Usar o app](https://jvbmc.github.io/gerenciador/) | [Usar o app](https://tela-login-flutter.web.app) |
 
-Os feitos à mão são onde aprendo a linguagem. No feito com IA, defini o produto, o escopo e as decisões, e usei o Claude Code para desenvolver.
+## Como trabalho
+
+- Interfaces acessíveis e que funcionam bem no celular
+- Testes automáticos e publicação contínua com GitHub Actions
+- IA no dia a dia: uso o Claude Code para planejar, programar, testar e revisar
