@@ -5,10 +5,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="cartao-escuro-pt.svg">
-  <img src="cartao-claro-pt.svg" width="100%" alt="Iniciais JV em 3D feitas de caracteres ASCII, ao lado de uma apresentação: desenvolvedor front-end com HTML, CSS, React e TypeScript">
+  <img src="cartao-claro-pt.svg" width="100%" alt="Iniciais JV em 3D feitas de caracteres ASCII, ao lado de uma apresentação: desenvolvedor web e mobile, da interface ao banco de dados">
 </picture>
 
-Sou desenvolvedor front-end. Crio interfaces web com **HTML, CSS, React e TypeScript**, com cuidado com acessibilidade, desempenho e detalhe. Hoje estou aprofundando **JavaScript** e levando o mesmo cuidado para o mobile com **Flutter**.
+Sou desenvolvedor web e mobile, apaixonado por programação e sempre estudando. Crio sites e apps da interface ao banco de dados, com **HTML, CSS, React, TypeScript, Flutter e SQLite**, e cuido de acessibilidade, desempenho e detalhe.
 
 O que mais me empolga é interface que se mexe: um objeto 3D que dá para girar com o mouse, um texto que vira ASCII, uma transição que mostra de onde as coisas vieram.
 
@@ -33,8 +33,8 @@ Um app para acompanhar a evolução de exames de sangue. É o projeto em que jun
 
 ## Com o que trabalho
 
-**Base:** HTML, CSS, React, TypeScript<br>
-**Aprofundando:** JavaScript<br>
+**Web:** HTML, CSS, React, TypeScript<br>
+**Dados:** SQLite, PostgreSQL, Supabase<br>
 **Mobile:** Flutter, Dart<br>
-**Também uso:** Node.js, PostgreSQL, Supabase, Three.js, Git<br>
+**Também uso:** JavaScript, Node.js, Three.js, Git<br>
 **No dia a dia:** IA (Claude Code) para planejar, testar e revisar código
