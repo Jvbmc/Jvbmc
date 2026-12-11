@@ -1,5 +1,5 @@
 // Gera os cartões do perfil: node gerar-cartao.mjs
-// As letras JB são um campo de distância (SDF) em 3D, desenhadas por ray marching e convertidas em ASCII.
+// As letras JV são um campo de distância (SDF) em 3D, desenhadas por ray marching e convertidas em ASCII.
 import { writeFileSync } from 'node:fs'
 
 const COLUNAS = 96
@@ -26,19 +26,21 @@ function letraJ(x, y) {
   )
 }
 
-function letraB(x, y) {
-  return Math.min(
-    caixa(x, y, -2.2, 0, 0.8, 5),
-    caixa(x, y, -1, 4.2, 1.4, 0.8),
-    caixa(x, y, -1, 0.3, 1.4, 0.7),
-    caixa(x, y, -1, -4.2, 1.4, 0.8),
-    arco(x, y, 0.4, 2.25, 1.95, 0.8, 0.4 - x),
-    arco(x, y, 0.5, -1.95, 2.25, 0.8, 0.5 - x),
-  )
+// Distância até o segmento de (ax, ay) a (bx, by).
+function segmento(x, y, ax, ay, bx, by) {
+  const px = x - ax, py = y - ay, dx = bx - ax, dy = by - ay
+  const t = Math.max(0, Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy)))
+  return Math.hypot(px - dx * t, py - dy * t)
+}
+
+function letraV(x, y) {
+  const hastes = Math.min(segmento(x, y, -2.9, 5.5, 0, -4.2), segmento(x, y, 2.9, 5.5, 0, -4.2)) - 0.85
+  // Corta em cima e embaixo para as pontas ficarem retas.
+  return Math.max(hastes, y - 5, -5 - y)
 }
 
 function distancia(x, y, z) {
-  const plano = Math.min(letraJ(x + 4.6, y), letraB(x - 4, y))
+  const plano = Math.min(letraJ(x + 4.4, y), letraV(x - 3.9, y))
   const profundidade = Math.abs(z) - 1.3
   // Extrusão com quinas arredondadas.
   return Math.hypot(Math.max(plano, 0), Math.max(profundidade, 0)) + Math.min(Math.max(plano, profundidade), 0) - 0.12
@@ -91,19 +93,35 @@ const quadros = Array.from({ length: QUADROS }, (_, q) => {
   return quadro(Math.sin(t) * 0.55, Math.cos(t) * 0.18)
 })
 
-const info = [
-  ['', 'joao@bento'],
-  ['', '──────────────────────────'],
-  ['Nome', 'João Bento'],
-  ['Base', 'HTML, CSS, React, TypeScript'],
-  ['Estudando', 'JavaScript, Flutter, Dart'],
-  ['Também uso', 'Node.js, PostgreSQL, Firebase, SQLite'],
-  ['Criativo', 'Three.js, SVG, Canvas, motion'],
-  ['IA', 'Claude Code no dia a dia'],
-  ['', ''],
-  ['Site', 'jvbmc.github.io'],
-  ['Projetos', 'Exame em Dia, Tarefas, Login'],
-]
+// Cada linha é digitada depois da anterior. Trechos entre * ficam em destaque.
+const idiomas = {
+  pt: {
+    frases: [
+      'Oi! Eu sou o *João*.',
+      '',
+      'Faço sites com *HTML e CSS*',
+      'e agora estou aprendendo',
+      '*JavaScript* e *Flutter*.',
+      '',
+      'Gosto do que se mexe na tela:',
+      '*3D*, *ASCII* e *animação*.',
+    ],
+    descricao: 'Iniciais JV em 3D feitas de caracteres ASCII. Ao lado: Oi! Eu sou o João. Faço sites com HTML e CSS e agora estou aprendendo JavaScript e Flutter. Gosto do que se mexe na tela: 3D, ASCII e animação.',
+  },
+  en: {
+    frases: [
+      'Hi! I’m *João*.',
+      '',
+      'I build websites with',
+      '*HTML and CSS*, and I’m now',
+      'learning *JavaScript* and *Flutter*.',
+      '',
+      'I love things that move:',
+      '*3D*, *ASCII* and *animation*.',
+    ],
+    descricao: 'The initials JV in 3D made of ASCII characters. Next to it: Hi! I’m João. I build websites with HTML and CSS, and I’m now learning JavaScript and Flutter. I love things that move: 3D, ASCII and animation.',
+  },
+}
 
 const temas = {
   escuro: { fundo: '#10191c', tinta: '#e6eef0', arte: '#7d97ff', chave: '#ff7a45' },
@@ -112,48 +130,62 @@ const temas = {
 
 const escapar = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const FONTE_ARTE = 8.4
-const X_INFO = 40 + COLUNAS * FONTE_ARTE * 0.6 + 40
-const LARGURA = Math.round(X_INFO + 500)
-const ALTURA = Math.round(Math.max(40 + LINHAS * FONTE_ARTE, 60 + info.length * 24))
+const FONTE_TEXTO = 21
+const LETRA = FONTE_TEXTO * 0.6
+const X_TEXTO = 40 + COLUNAS * FONTE_ARTE * 0.6 + 48
+const LARGURA = Math.round(X_TEXTO + 34 * LETRA + 40)
+const ALTURA = Math.round(40 + LINHAS * FONTE_ARTE)
 const DURACAO = 4.8
 
-for (const [nome, c] of Object.entries(temas)) {
-  const grupos = quadros.map((linhas, q) =>
-    `<g class="q" style="animation-delay:${(-q * DURACAO / QUADROS).toFixed(3)}s">${
-      linhas.map((l, j) => l && `<text x="40" y="${(32 + j * FONTE_ARTE).toFixed(1)}">${escapar(l)}</text>`).join('')
-    }</g>`).join('\n')
-  const linhasInfo = info.map(([chave, valor], i) => {
-    const y = 44 + i * 24
-    const atraso = `style="animation-delay:${300 + i * 60}ms"`
-    if (!chave) return `<text class="info titulo" x="${X_INFO}" y="${y}" ${atraso}>${escapar(valor)}</text>`
-    return `<text class="info" x="${X_INFO}" y="${y}" ${atraso}><tspan class="chave">${chave}:</tspan> ${escapar(valor)}</text>`
-  }).join('\n')
+for (const [idioma, { frases, descricao }] of Object.entries(idiomas)) {
+  const Y_TEXTO = (ALTURA - (frases.length - 1) * 34) / 2 + 6
 
-  writeFileSync(new URL(`cartao-${nome}.svg`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGURA}" height="${ALTURA}" viewBox="0 0 ${LARGURA} ${ALTURA}" role="img" aria-label="Iniciais JB em 3D feitas de caracteres ASCII, ao lado das informações de João Bento">
-<style>
-text { font-family: ui-monospace, Consolas, Menlo, monospace; white-space: pre; fill: ${c.tinta}; font-size: 16px; }
-.q text { font-size: ${FONTE_ARTE}px; fill: ${c.arte}; }
-.q { visibility: hidden; }
-.q:first-of-type { visibility: visible; }
-.chave { fill: ${c.chave}; font-weight: 700; }
-.titulo { font-weight: 700; }
-@media (prefers-reduced-motion: no-preference) {
-  .q, .q:first-of-type { visibility: hidden; animation: quadro ${DURACAO}s linear infinite; }
-  .info { animation: surgir .5s cubic-bezier(.23, 1, .32, 1) backwards; }
-  .cursor { animation: piscar 1.1s steps(1) infinite; }
-}
-@keyframes quadro { 0% { visibility: visible; } ${(100 / QUADROS).toFixed(4)}% { visibility: hidden; } }
-@keyframes surgir { from { opacity: 0; } }
-@keyframes piscar { 50% { opacity: 0; } }
-</style>
-<rect width="100%" height="100%" rx="12" fill="${c.fundo}"/>
-<g>
-${grupos}
-</g>
-${linhasInfo}
-<rect class="cursor" x="${X_INFO}" y="${44 + info.length * 24 - 14}" width="9" height="18" fill="${c.tinta}"/>
-</svg>
-`)
+  // Tempo de cada linha: 45 ms por letra, depois uma pausa curta.
+  let relogio = 0.4
+  const tempos = frases.map(f => {
+    const letras = f.replace(/\*/g, '').length
+    const t = { inicio: relogio, duracao: letras * 0.045, letras }
+    relogio += t.duracao + (letras ? 0.15 : 0.25)
+    return t
+  })
+
+  const comDestaque = f => escapar(f).split('*').map((parte, i) => (i % 2 ? `<tspan class="destaque">${parte}</tspan>` : parte)).join('')
+
+  for (const [nome, c] of Object.entries(temas)) {
+    const grupos = quadros.map((linhas, q) =>
+      `<g class="q" style="animation-delay:${(-q * DURACAO / QUADROS).toFixed(3)}s">${
+        linhas.map((l, j) => l && `<text x="40" y="${(32 + j * FONTE_ARTE).toFixed(1)}">${escapar(l)}</text>`).join('')
+      }</g>`).join('\n')
+    const texto = frases.map((f, i) => f && `<text class="frase" x="${X_TEXTO}" y="${(Y_TEXTO + i * 34).toFixed(1)}" style="animation: digitar ${tempos[i].duracao.toFixed(2)}s steps(${tempos[i].letras}) ${tempos[i].inicio.toFixed(2)}s backwards">${comDestaque(f)}</text>`).join('\n')
+    const ultima = frases.length - 1
+    const fimDoCursor = X_TEXTO + tempos[ultima].letras * LETRA + 4
+
+    writeFileSync(new URL(`cartao-${nome}-${idioma}.svg`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGURA}" height="${ALTURA}" viewBox="0 0 ${LARGURA} ${ALTURA}" role="img" aria-label="${descricao}">
+  <style>
+  text { font-family: ui-monospace, Consolas, Menlo, monospace; white-space: pre; fill: ${c.tinta}; }
+  .q text { font-size: ${FONTE_ARTE}px; fill: ${c.arte}; }
+  .q { visibility: hidden; }
+  .q:first-of-type { visibility: visible; }
+  .frase { font-size: ${FONTE_TEXTO}px; }
+  .destaque { fill: ${c.chave}; font-weight: 700; }
+  @media (prefers-reduced-motion: no-preference) {
+    .q, .q:first-of-type { visibility: hidden; animation: quadro ${DURACAO}s linear infinite; }
+    .cursor { animation: piscar 1.1s steps(1) ${relogio.toFixed(2)}s infinite backwards; }
+  }
+  @media (prefers-reduced-motion: reduce) { .frase { animation: none !important; } }
+  @keyframes quadro { 0% { visibility: visible; } ${(100 / QUADROS).toFixed(4)}% { visibility: hidden; } }
+  @keyframes digitar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes piscar { 0% { opacity: 0; } 50% { opacity: 1; } }
+  </style>
+  <rect width="100%" height="100%" rx="12" fill="${c.fundo}"/>
+  <g>
+  ${grupos}
+  </g>
+  ${texto}
+  <rect class="cursor" x="${fimDoCursor.toFixed(1)}" y="${(Y_TEXTO + ultima * 34 - 17).toFixed(1)}" width="11" height="22" fill="${c.chave}"/>
+  </svg>
+  `)
+  }
 }
 
 console.log(quadros[0].join('\n'))

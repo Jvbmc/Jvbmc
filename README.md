@@ -1,27 +1,39 @@
+<p align="right">
+  <img src="https://img.shields.io/badge/Portugu%C3%AAs-ff5a1f?style=for-the-badge" alt="Português (você está aqui)">
+  <a href="README.en.md"><img src="https://img.shields.io/badge/English-1238e6?style=for-the-badge" alt="Read in English"></a>
+</p>
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="cartao-escuro.svg">
-  <img src="cartao-claro.svg" width="100%" alt="Iniciais JB em 3D feitas de caracteres ASCII, ao lado das informações: João Bento; base em HTML, CSS, React e TypeScript; estudando JavaScript, Flutter e Dart">
+  <source media="(prefers-color-scheme: dark)" srcset="cartao-escuro-pt.svg">
+  <img src="cartao-claro-pt.svg" width="100%" alt="Iniciais JV em 3D feitas de caracteres ASCII, ao lado de uma apresentação: faço sites com HTML e CSS e estou aprendendo JavaScript e Flutter">
 </picture>
 
-# Oi, eu sou o João Bento
+Comecei pela web, montando sites em HTML e CSS, e é ali que me sinto em casa. Agora estou mergulhando em **JavaScript** para dar vida ao que eu desenho e em **Flutter** para levar isso ao celular.
 
-Minha base é **web**: HTML, CSS, React e TypeScript. Agora estudo **JavaScript** a fundo e **Flutter** para apps. Gosto de interfaces com movimento, 3D e detalhe.
+O que mais me empolga é interface que se mexe: um objeto 3D que dá para girar com o mouse, um texto que vira ASCII, uma transição que mostra de onde as coisas vieram.
 
-### [Conheça meu site →](https://jvbmc.github.io/)
+### [Entre no meu site →](https://jvbmc.github.io/)
 
-Lá tem uma furadeira desenhada em ASCII, vetor e 3D ao mesmo tempo, ferramentas que rodam no navegador e meus apps funcionando dentro da página.
+Montei ele como um playground: uma furadeira desenhada em ASCII, vetor e 3D ao mesmo tempo, que fura a página quando você rola, e ferramentas que rodam direto no seu navegador.
 
-## Projetos
+## Exame em Dia
 
-| [Exame em Dia](https://github.com/Jvbmc/exame-em-dia) | [Gerenciador de Tarefas](https://github.com/Jvbmc/gerenciador) | [Tela de Login](https://github.com/Jvbmc/Tela-de-Login-FLutter) |
-| :---: | :---: | :---: |
-| <a href="https://jvbmc.github.io/exame-em-dia/"><img src="imagens/exame.png" width="200" alt="Exame em Dia: lista de indicadores de exames"></a> | <a href="https://jvbmc.github.io/gerenciador/"><img src="imagens/tarefas.png" width="200" alt="Gerenciador de Tarefas: lista com três tarefas"></a> | <a href="https://tela-login-flutter.web.app"><img src="imagens/login.png" width="200" alt="Tela de Login: botões de entrar e criar conta"></a> |
-| Evolução de exames laboratoriais, com app, API e banco | Adicionar, concluir e excluir tarefas, salvas no aparelho | Cadastro e login de usuários |
-| Flutter, Node.js, PostgreSQL | Flutter, SQLite | Flutter, Firebase |
-| [Usar o app](https://jvbmc.github.io/exame-em-dia/) | [Usar o app](https://jvbmc.github.io/gerenciador/) | [Usar o app](https://tela-login-flutter.web.app) |
+<a href="https://jvbmc.github.io/exame-em-dia/"><img src="imagens/exame-em-dia.gif" width="260" align="right" alt="Demonstração do Exame em Dia: lista de exames, gráfico de evolução e seleção de medições"></a>
 
-## Como trabalho
+Um app para acompanhar a evolução de exames de sangue. É o projeto em que juntei tudo o que vinha praticando separado:
 
-- Interfaces acessíveis e que funcionam bem no celular
-- Testes automáticos e publicação contínua com GitHub Actions
-- IA no dia a dia: uso o Claude Code para planejar, programar, testar e revisar
+- **App em Flutter** com gráfico interativo, para celular e computador
+- **API em Node.js** no padrão de saúde FHIR
+- **Login e banco PostgreSQL** no Supabase, com cada pessoa vendo só os próprios dados
+- **Testes e publicação automática** com GitHub Actions
+
+**[Usar no navegador](https://jvbmc.github.io/exame-em-dia/)** · [Código](https://github.com/Jvbmc/exame-em-dia)
+
+<br clear="right">
+
+## Com o que trabalho
+
+**Base:** HTML, CSS, React, TypeScript<br>
+**Estudando:** JavaScript, Flutter, Dart<br>
+**Também uso:** Node.js, PostgreSQL, Supabase, Three.js, Git<br>
+**No dia a dia:** IA (Claude Code) para planejar, testar e revisar código
