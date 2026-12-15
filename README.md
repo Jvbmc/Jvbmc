@@ -38,3 +38,10 @@ Um app para acompanhar a evolução de exames de sangue. É o projeto em que jun
 **Mobile:** Flutter, Dart<br>
 **Também uso:** JavaScript, Node.js, Three.js, Git<br>
 **No dia a dia:** IA (Claude Code) para planejar, testar e revisar código
+
+## Contato
+
+Quer um site ou app? Fale comigo:
+
+<a href="mailto:medinajoaovictor2@gmail.com"><img src="https://img.shields.io/badge/E--mail-medinajoaovictor2%40gmail.com-0f9d63?style=for-the-badge&logo=gmail&logoColor=white" alt="E-mail: medinajoaovictor2@gmail.com"></a>
+<a href="https://wa.me/5547996915027"><img src="https://img.shields.io/badge/WhatsApp-(47)%2099691--5027-25d366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp: (47) 99691-5027"></a>

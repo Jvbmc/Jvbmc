@@ -38,3 +38,10 @@ An app to follow blood test results over time. It's the project where I brought 
 **Mobile:** Flutter, Dart<br>
 **Also use:** JavaScript, Node.js, Three.js, Git<br>
 **Every day:** AI (Claude Code) to plan, test and review code
+
+## Contact
+
+Need a website or an app? Get in touch:
+
+<a href="mailto:medinajoaovictor2@gmail.com"><img src="https://img.shields.io/badge/Email-medinajoaovictor2%40gmail.com-0f9d63?style=for-the-badge&logo=gmail&logoColor=white" alt="Email: medinajoaovictor2@gmail.com"></a>
+<a href="https://wa.me/5547996915027"><img src="https://img.shields.io/badge/WhatsApp-%2B55%2047%2099691--5027-25d366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp: +55 47 99691-5027"></a>
