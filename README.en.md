@@ -31,6 +31,19 @@ An app to follow blood test results over time. It's the project where I brought 
 
 <br clear="right">
 
+## Clínica Bem-Estar
+
+<a href="https://jvbmc.github.io/sistema-clinica/app.html"><img src="imagens/clinica.webp" width="100%" alt="The front desk's daily schedule in Clínica Bem-Estar"></a>
+
+A complete system for a small clinic: front desk schedule, triage with risk rating, signed medical records, a patient portal and manager dashboards. It runs in the browser with no account, and you switch roles from the menu under your name.
+
+- **React and TypeScript**, five roles with their own screens
+- **Postgres on Supabase** with per-role RLS and an audit of who opens each record
+- **A signed visit can no longer change:** fixes go in as addenda
+- **Database tests with pgTAP** and UI tests with Vitest
+
+**[Open the simulation](https://jvbmc.github.io/sistema-clinica/app.html)** · [Overview](https://jvbmc.github.io/sistema-clinica/) · [Code](https://github.com/Jvbmc/sistema-clinica) · The app is in Portuguese.
+
 ## What I work with
 
 **Web:** HTML, CSS, React, TypeScript<br>

@@ -31,6 +31,19 @@ Um app para acompanhar a evolução de exames de sangue. É o projeto em que jun
 
 <br clear="right">
 
+## Clínica Bem-Estar
+
+<a href="https://jvbmc.github.io/sistema-clinica/app.html"><img src="imagens/clinica.webp" width="100%" alt="Agenda do dia da recepção na Clínica Bem-Estar"></a>
+
+Um sistema completo para uma clínica pequena: agenda da recepção, triagem com classificação de risco, prontuário com assinatura, portal do paciente e indicadores do gestor. Funciona no navegador, sem conta, e você troca de papel no menu do seu nome.
+
+- **React e TypeScript**, com cinco papéis e telas próprias para cada um
+- **Postgres no Supabase** com RLS por papel e auditoria de quem abre o prontuário
+- **Atendimento assinado não muda mais:** correção só por adendo
+- **Testes de banco com pgTAP** e testes das telas com Vitest
+
+**[Entrar na simulação](https://jvbmc.github.io/sistema-clinica/app.html)** · [Apresentação](https://jvbmc.github.io/sistema-clinica/) · [Código](https://github.com/Jvbmc/sistema-clinica)
+
 ## Com o que trabalho
 
 **Web:** HTML, CSS, React, TypeScript<br>
